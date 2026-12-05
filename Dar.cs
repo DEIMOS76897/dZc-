@@ -2,26 +2,90 @@
 
 namespace ConsoleApp1;
 
-public class SiteHistory
+public class Playlist
 {
-    public Stack<string> pages = new Stack<string>();
-
-    public void OpenPage(string name)
+    public LinkedList<string> songs = new LinkedList<string>();
+    public LinkedListNode<string> current;
+    public Playlist()
     {
-        pages.Push(name);
-        Console.WriteLine("открыта страница:" + name);
+        current = songs.AddLast("Песня 1");
+        songs.AddLast("Песня 2");
+        songs.AddLast("Песня 3");
     }
 
-    public void Back()
+    public void SelectSong(string name)
     {
-        if (pages.Count > 1)
+        var node = songs.First;
+
+        while (node != null)
         {
-            pages.Pop();
-            Console.WriteLine("предыдущая страница: " + pages.Peek());
+            if (node.Value == name)
+            {
+                current = node;
+                Console.WriteLine("выбрана песня: " + current.Value);
+                return;
+            }
+
+            node = node.Next;
+        }
+
+        Console.WriteLine("песня не найдена");
+    }
+
+    public void Next()
+    {
+        var next = current.Next;
+
+        if (next != null)
+        {
+            current = next;
+            Console.WriteLine("мледующая песня: " + current.Value);
         }
         else
         {
-            Console.WriteLine("прредыдущей страницы нет");
+            Console.WriteLine("это последняя песня");
+        }
+    }
+
+    public void Previous()
+    {
+        var previous = current.Previous;
+
+        if (previous != null)
+        {
+            current = previous;
+            Console.WriteLine("предыдущая песня: " + current.Value);
+        }
+        else
+        {
+            Console.WriteLine("это первая песня");
+        }
+    }
+
+    public void AddAfterCurrent(string name)
+    {
+        songs.AddAfter(current, name);
+        Console.WriteLine("добавлена песня: " + name);
+    }
+
+    public void vivod()
+    {
+        var node = songs.First;
+
+        Console.WriteLine("cписок песен:");
+
+        while (node != null)
+        {
+            if (node == current)
+            {
+                Console.WriteLine(node.Value);
+            }
+            else
+            {
+                Console.WriteLine(node.Value);
+            }
+
+            node = node.Next;
         }
     }
 }

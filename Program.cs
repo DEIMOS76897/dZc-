@@ -1,10 +1,12 @@
 ﻿using ConsoleApp1;
 
-SiteHistory h = new SiteHistory();
-h.OpenPage("главная");
-h.OpenPage("новости");
-h.OpenPage("контакты");
+Playlist p = new Playlist();
+p.vivod();
 Console.WriteLine();
-h.Back();
-h.Back();
-h.Back();
+p.SelectSong("Песня 2");
+p.Next();
+p.Previous();
+p.AddAfterCurrent("Новая песня");
+p.Next();
+Console.WriteLine();
+p.vivod();
